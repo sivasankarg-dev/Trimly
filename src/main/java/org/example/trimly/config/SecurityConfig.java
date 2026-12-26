@@ -1,3 +1,4 @@
+
 package org.example.trimly.config;
 
 import org.springframework.context.annotation.Bean;
@@ -12,11 +13,20 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
         return http
-                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated() )
+                .authorizeHttpRequests(auth -> auth
+
+                        // Public URL redirection
+                        .requestMatchers("/url/{shortCode}").permitAll()
+
+                        // Other endpoints require authentication
+                        .anyRequest().authenticated()
+                )
                 .httpBasic(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .build();
-        }
+    }
 }
