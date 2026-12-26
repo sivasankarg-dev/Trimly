@@ -1,6 +1,9 @@
 package org.example.trimly.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +20,11 @@ public class Url {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true , nullable = false , length = 2048)
+
+    @NotNull(message = "Url can't be null")
+    @NotEmpty(message = "Url can't be empty")
+
+    @Column(unique = true , nullable = false , length = 255)
     private String originalUrl;
 
     @Column(unique = true)
@@ -27,13 +34,17 @@ public class Url {
 
     private LocalDateTime modifiedTime;
 
-    private Boolean isActive = true;
+    private Boolean isActive;
+
+    @Column(length = 10, nullable = true, unique = true)
+    private String customUrlName;
 
 
 
     @PrePersist
     public void setCreatedTime() {
         this.createdTime = LocalDateTime.now();
+        this.isActive = true;
     }
 
 
