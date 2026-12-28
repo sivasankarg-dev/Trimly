@@ -1,10 +1,14 @@
 package org.example.trimly.service;
 
+import jakarta.transaction.Transactional;
 import org.example.trimly.entity.Url;
 import org.example.trimly.entity.UrlPatchRequest;
 import org.example.trimly.repository.UrlRepository;
 import org.example.trimly.util.Base62Encoder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -28,6 +32,7 @@ public class UrlService {
 
     }
 
+    @Cacheable(value = "url",key = "#p0")
     public String getUrlByShortCode(String shortUrl) {
 
         Url url = urlRepository
@@ -40,11 +45,14 @@ public class UrlService {
     }
 
 
+    @Cacheable(value = "url",key = "#p0")
     public Url getUrlById(Long id){
 
         return urlRepository.findById(id).orElse(null);
     }
 
+    @Transactional
+    @CacheEvict(value = "url",key = "#p0")
     public String deleteUrlById(Long id) {
         Url url = getUrlById(id);
         if(url != null){
@@ -54,6 +62,7 @@ public class UrlService {
         return "Url not found";
     }
 
+    @CachePut(value = "url",key = "#p0")
     public Url updateUrlById(Long id,  UrlPatchRequest url) {
         Url urlObj = getUrlById(id);
         if(urlObj != null){
@@ -68,6 +77,7 @@ public class UrlService {
         return null;
     }
 
+    @Cacheable(value = "url",key = "#p0")
     public List<Url> getAllUrls() {
         return urlRepository.findAll();
     }
