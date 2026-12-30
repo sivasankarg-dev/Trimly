@@ -2,6 +2,7 @@ package org.example.trimly.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.example.trimly.service.UrlAnalyticsService;
 import org.example.trimly.service.UrlService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,9 @@ public class RedirectController {
     @Autowired
     private UrlService urlService;
 
+    @Autowired
+    private UrlAnalyticsService  urlAnalyticsService;
+
     @GetMapping("/{shortCode}")
     public ResponseEntity<Void> redirect(
             @PathVariable String shortCode,
@@ -32,6 +36,8 @@ public class RedirectController {
 //                shortUrl.getId(),
 //                request
 //        );
+
+        urlAnalyticsService.trackClick(shortCode, request);
 //
 //        analyticsService.recordClick(event);
 

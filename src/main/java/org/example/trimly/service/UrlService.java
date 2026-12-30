@@ -32,7 +32,7 @@ public class UrlService {
 
     }
 
-    @Cacheable(value = "url",key = "#p0")
+
     public String getUrlByShortCode(String shortUrl) {
 
         Url url = urlRepository
